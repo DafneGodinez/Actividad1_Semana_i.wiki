@@ -259,6 +259,9 @@ if (msg.topic == "dafne/proc"):
     print("Procesos:", proc_cont)
 
 ```
+## EVIDENCIA EN TERMINAL
+![imagen](https://user-images.githubusercontent.com/100607631/197649392-ad931d58-6dc2-4be0-b975-dad2e267b58f.png)
+
 ## VIDEO
 
 https://youtu.be/JjrDwAAS5to
