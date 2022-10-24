@@ -20,6 +20,8 @@ dafne/proc
 
 ## PUBLICAR
 
+Librerías utilizadas
+
 ```P
 import paho.mqtt.client as paho
 import time
@@ -28,7 +30,7 @@ import psutil
 
 Método para ordenar los procesos que están ocupando más memoria
 
-```P
+```Python
 def getListOfProcessSortedByMemory():
     '''
     Get list of running process sorted by Memory Usage
@@ -52,7 +54,7 @@ def getListOfProcessSortedByMemory():
 
 Métodos para parsear los datos obtenidos con la librería psutil
 
-```P
+```Python
 def parseFrec():
     tmp_frec = str(psutil.cpu_freq())
     i = tmp_frec.find("current=") + 8
@@ -76,7 +78,7 @@ def parseProc():
 ```
 
 
-```P
+```Python
 
 while True:
     frec = psutil.cpu_freq()
@@ -107,7 +109,7 @@ import paho.mqtt.client as paho
 
 Inicializamos los arreglos a utilizar para cada tópico
 
-```P
+```Python
 frec_cont = [0,0,0,0,0,0,0]
 nuc_cont = [0,0,0,0,0,0,0]
 uso_cont = [0,0,0,0,0,0,0]
@@ -116,7 +118,7 @@ proc_cont = ['','','','','','','']
 ```
 Método para parsear 
 
-```P
+```Python
 def parse(value):
     tmp_frec = value
     data = tmp_frec.split("'")
@@ -124,7 +126,7 @@ def parse(value):
 ```
 Métodos para obtener mínimo y máximo de los arreglos
 
-```P
+```Python
 def max(frec_cont):
     max = frec_cont[0]
     for x in frec_cont:
@@ -141,7 +143,7 @@ def min(frec_cont):
 ```
 Para el tópico de Frecuencia, se obtienen los datos, se saca el promedio y se obtiene el máximo y mínimo del arreglo
 
-```P
+```Python
 if (msg.topic == "dafne/frec"):
         frec_cont [0] = float(parse(str(msg.payload)))
     if (msg.topic == "miles/frec"):
@@ -165,7 +167,7 @@ if (msg.topic == "dafne/frec"):
 ```
 Para el tópico de Núcleos, se obtienen los datos, se saca el promedio y se obtiene el máximo y mínimo del arreglo
 
-```P
+```Python
 if (msg.topic == "dafne/nuc"):
         nuc_cont [0] = float(parse(str(msg.payload)))
     if (msg.topic == "miles/nuc"):
@@ -189,7 +191,7 @@ if (msg.topic == "dafne/nuc"):
 ```
 Para el tópico de Uso, se obtienen los datos, se saca el promedio y se obtiene el máximo y mínimo del arreglo
 
-```P
+```Python
 if (msg.topic == "dafne/uso"):
         uso_cont [0] = float(parse(str(msg.payload)))
     if (msg.topic == "miles/uso"):
@@ -214,7 +216,7 @@ if (msg.topic == "dafne/uso"):
 
 Para el tópico de Memoria, se obtienen los datos, se saca el promedio y se obtiene el máximo y mínimo del arreglo
 
-```P
+```Python
  if (msg.topic == "dafne/mem"):
         mem_cont [0] = float(parse(str(msg.payload)))
     if (msg.topic == "miles/mem"):
@@ -237,9 +239,9 @@ Para el tópico de Memoria, se obtienen los datos, se saca el promedio y se obti
     print ("Memoria Maxima: ", max(mem_cont))
 ```
 
-Para el tópico de Proceso, se obtienen los datos, se saca el promedio y se obtiene el máximo y mínimo del arreglo
+Para el tópico de Proceso, se obtienen los datos, se hace el parseo y imprime el arreglo
 
-```P
+```Python
 if (msg.topic == "dafne/proc"):
         proc_cont [0] = parse(str(msg.payload))
     if (msg.topic == "miles/proc"):
