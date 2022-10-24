@@ -76,7 +76,7 @@ def parseProc():
     tmp_proc = tmp_proc[i:f].strip()
     return tmp_proc 
 ```
-
+Generamos los tópicos, seleccionamos solo unos datos y los parseamos para enviarlos 
 
 ```Python
 
@@ -259,5 +259,8 @@ if (msg.topic == "dafne/proc"):
     print("Procesos:", proc_cont)
 
 ```
+## VIDEO
+
+https://youtu.be/JjrDwAAS5to
 
 
